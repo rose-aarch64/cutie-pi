@@ -95,6 +95,7 @@ export default function (pi: ExtensionAPI) {
 	// --- statusline state ---------------------------------------------------
 	const mood: Mood = { word: "" };
 	let pettedUntil = 0;
+	let busy = false; // the model is thinking / the agent is running
 	let lastActivity = Date.now();
 	let frame = 0;
 	let frameTimer: ReturnType<typeof setInterval> | null = null;
@@ -112,13 +113,15 @@ export default function (pi: ExtensionAPI) {
 		const t = ctx.ui.theme;
 		const f = frame % 4;
 
-		let face = [critter.face, critter.face, critter.blink, critter.face][f];
-		let sparkle = TWINKLE[f];
-
 		const now = Date.now();
 		const petted = now < pettedUntil;
-		const napping = !petted && now - lastActivity >= NAP_AFTER_MS;
+		// Naps only while everything is quiet — a thinking model keeps its eyes
+		// open no matter how long the turn runs.
+		const napping = !petted && !busy && now - lastActivity >= NAP_AFTER_MS;
 		const pct = ctx.getContextUsage()?.percent ?? null;
+
+		let face = [critter.face, critter.face, critter.blink, critter.face][f];
+		let sparkle = TWINKLE[f];
 
 		if (petted) {
 			face = critter.pleased;
@@ -131,8 +134,11 @@ export default function (pi: ExtensionAPI) {
 			face = critter.weary;
 		}
 
-		const lead = PACE_PAD.repeat(PACE[f]);
-		const trail = PACE_PAD.repeat(PACE_MAX - PACE[f]);
+		// Napping is dead-still: no pacing lean, no blink cycle — the buddy just
+		// sits there with its eyes closed. Padding centers it so the width
+		// matches the walking frames exactly.
+		const lead = napping ? PACE_PAD : PACE_PAD.repeat(PACE[f]);
+		const trail = napping ? PACE_PAD : PACE_PAD.repeat(PACE_MAX - PACE[f]);
 		const buddy = t.fg("accent", `${lead}${face}${trail}`);
 
 		const dir = path.basename(ctx.cwd) || "~";
@@ -173,6 +179,7 @@ export default function (pi: ExtensionAPI) {
 		lastActivity = Date.now();
 		mood.word = "";
 		pettedUntil = 0;
+		busy = false;
 		clearTimers();
 		if (!ctx.hasUI || config.statusline === false) return;
 		renderStatus(ctx);
@@ -207,6 +214,7 @@ export default function (pi: ExtensionAPI) {
 	});
 
 	pi.on("agent_start", async (_event, ctx) => {
+		busy = true;
 		lastActivity = Date.now();
 		if (!ctx.hasUI || config.statusline === false) return;
 		// Critter-flavored spinner verbs, the port of settings.json spinnerVerbs.
@@ -220,6 +228,7 @@ export default function (pi: ExtensionAPI) {
 	});
 
 	pi.on("agent_settled", async (_event, ctx) => {
+		busy = false;
 		if (verbTimer) clearInterval(verbTimer);
 		verbTimer = null;
 		if (ctx.hasUI) ctx.ui.setWorkingMessage();
