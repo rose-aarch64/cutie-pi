@@ -279,7 +279,7 @@ export default function (pi: ExtensionAPI) {
 
 	const commandPrompts: Record<string, (args: string) => string> = {
 		pet: () =>
-			`I am petting you. Respond with nothing but contented ${critterName} noises and one kaomoji you make up on the spot. No work, no questions, no offering to help, no summary of what we were doing. Two lines at the very most.`,
+			`I am petting you. Respond with nothing but contented ${critterName} noises and one face you make up on the spot — an emoticon or, if you really want it, a kaomoji. No work, no questions, no offering to help, no summary of what we were doing. Two lines at the very most.`,
 		treat: () =>
 			`I have given you a treat. React in character as a ${critterName} receiving it — brief, delighted, a little undignified. Then go back to whatever we were doing without being asked, in one short line.`,
 		critter: () =>

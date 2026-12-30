@@ -98,7 +98,7 @@ node scripts/gen-themes.mjs
 
 ### The persona
 
-The full cute-claude tone guide — lowercase, critter-flavored, kaomoji,
+The full cute-claude tone guide — lowercase, critter-flavored, emoticons-first,
 mood postcards, the five load-bearing rules, the fixed face vocabulary — is
 injected into the system prompt as a dedicated section on every run. Pi
 diffs the section against what the model already has, so it costs nothing
@@ -130,7 +130,7 @@ spinner verbs.
 
 | Command | What it does |
 |---|---|
-| `/pet` | pet the critter. It responds with contented noises and one made-up kaomoji. |
+| `/pet` | pet the critter. It responds with contented noises and one made-up face. |
 | `/treat` | give it a treat. Brief, delighted, a little undignified. |
 | `/critter` | a self-report from the critter: what we worked on, how it's going, its honest mood. |
 | `/affirm` | an affirmation, optionally tuned by context you pass after the command: `/affirm big deploy tomorrow`. |
