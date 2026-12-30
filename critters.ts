@@ -104,13 +104,13 @@ const RAW: RawCritter[] = [
 			"Trotting", "Begging", "Curling", "Napping", "Dreaming",
 			"Chewing", "Squeaking", "Wiggling", "Herding", "Guarding",
 		],
-		// Blue merle australian shepherd: blue-slate merle coat (saturated so it
-		// reads blue, not grey), white patch text, blue-eye bright, copper points
-		// as the warm accent, blue-charcoal bg.
+		// Blue merle australian shepherd, softened: dusty blue-slate merle coat,
+		// white patch text, muted blue-eye bright, gentle copper points as the
+		// warm accent, lifted blue-charcoal bg.
 		palette: {
-			main: "#7da2cc", text: "#e6ecf5", bright: "#38bdf8", alt: "#d97706",
-			cool: "#8ed4f8", deep: "#3d5570", bg: "#101827", bg2: "#1a2536",
-			bg3: "#0a0f16", mem: "#16202f", sel: "#2f5b8f",
+			main: "#93add0", text: "#e8ebf1", bright: "#74c3f2", alt: "#cf9c6b",
+			cool: "#a6d7f2", deep: "#47607e", bg: "#141c2c", bg2: "#1e2a3e",
+			bg3: "#0d121e", mem: "#1a2434", sel: "#3c6899",
 		},
 	},
 	{

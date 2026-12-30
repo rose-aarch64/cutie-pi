@@ -28,10 +28,10 @@ const PALETTES = {
 		bg3: "#17131f", mem: "#2a1a3e", sel: "#6d28d9",
 	},
 	"cutie-puppy": {
-		// Blue merle australian shepherd.
-		main: "#7da2cc", text: "#e6ecf5", bright: "#38bdf8", alt: "#d97706",
-		cool: "#8ed4f8", deep: "#3d5570", bg: "#101827", bg2: "#1a2536",
-		bg3: "#0a0f16", mem: "#16202f", sel: "#2f5b8f",
+		// Blue merle australian shepherd, softened.
+		main: "#93add0", text: "#e8ebf1", bright: "#74c3f2", alt: "#cf9c6b",
+		cool: "#a6d7f2", deep: "#47607e", bg: "#141c2c", bg2: "#1e2a3e",
+		bg3: "#0d121e", mem: "#1a2434", sel: "#3c6899",
 	},
 	"cutie-bnuuy": {
 		main: "#fda4af", text: "#fecdd3", bright: "#fb7185", alt: "#f472b6",
