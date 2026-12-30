@@ -29,9 +29,9 @@ const PALETTES = {
 	},
 	"cutie-puppy": {
 		// Blue merle australian shepherd.
-		main: "#94a3b8", text: "#e2e8f0", bright: "#38bdf8", alt: "#d97706",
-		cool: "#7dd3fc", deep: "#475569", bg: "#12161f", bg2: "#1c2330",
-		bg3: "#0c0f15", mem: "#171e2b", sel: "#33507a",
+		main: "#7da2cc", text: "#e6ecf5", bright: "#38bdf8", alt: "#d97706",
+		cool: "#8ed4f8", deep: "#3d5570", bg: "#101827", bg2: "#1a2536",
+		bg3: "#0a0f16", mem: "#16202f", sel: "#2f5b8f",
 	},
 	"cutie-bnuuy": {
 		main: "#fda4af", text: "#fecdd3", bright: "#fb7185", alt: "#f472b6",

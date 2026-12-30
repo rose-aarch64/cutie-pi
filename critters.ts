@@ -96,22 +96,21 @@ const RAW: RawCritter[] = [
 		aliases: ["dog", "doggo", "pup"],
 		emoji: "🐶",
 		flavor: "boops, tail wags, zoomies, puppy eyes, ear flops, squeaky toys, good-boy noises, headpats",
-		face: "(•ᴥ•)ﾉ",
-		blink: "(˘ᴥ˘)ﾉ",
+		face: "U•ᴥ•U",
+		blink: "U˘ᴥ˘U",
 		verbs: [
-			"Zoomies", "Tail wagging", "Booping", "Head tilting",
-			"Fetching the keyboard", "Squeaky toy supervision", "Good-boy-ing",
-			"Puppy dog eyes", "Ear flopping", "Chewing something it shouldn't",
-			"Tummy-rub begging", "Snoot inspection", "Trogging", "Borking",
-			"Curling up", "Dream-chasing", "Sit. Stay.", "Heeling",
-			"Wagging harder", "Napping in sunbeams",
+			"Sniffing", "Fetching", "Wagging", "Borking", "Trogging",
+			"Booping", "Zooming", "Pouncing", "Yipping", "Howling",
+			"Trotting", "Begging", "Curling", "Napping", "Dreaming",
+			"Chewing", "Squeaking", "Wiggling", "Herding", "Guarding",
 		],
-		// Blue merle australian shepherd: merle slate coat, white patch text,
-		// blue-eye bright, copper/tan points as the warm accent, near-black bg.
+		// Blue merle australian shepherd: blue-slate merle coat (saturated so it
+		// reads blue, not grey), white patch text, blue-eye bright, copper points
+		// as the warm accent, blue-charcoal bg.
 		palette: {
-			main: "#94a3b8", text: "#e2e8f0", bright: "#38bdf8", alt: "#d97706",
-			cool: "#7dd3fc", deep: "#475569", bg: "#12161f", bg2: "#1c2330",
-			bg3: "#0c0f15", mem: "#171e2b", sel: "#33507a",
+			main: "#7da2cc", text: "#e6ecf5", bright: "#38bdf8", alt: "#d97706",
+			cool: "#8ed4f8", deep: "#3d5570", bg: "#101827", bg2: "#1a2536",
+			bg3: "#0a0f16", mem: "#16202f", sel: "#2f5b8f",
 		},
 	},
 	{
