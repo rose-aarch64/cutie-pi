@@ -1,0 +1,16 @@
+{
+    "name": "cutie-pi",
+    "version": "1.0.0",
+    "description": "A warm, critter-flavored persona for pi — a fork of cute-claude",
+    "license": "0BSD",
+    "type": "module",
+    "keywords": [
+        "pi-package",
+        "pi-extension"
+    ],
+    "pi": {
+        "extensions": [
+            "./index.ts"
+        ]
+    }
+}

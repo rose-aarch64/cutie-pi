@@ -1,0 +1,13 @@
+{
+    "critter": "cat",
+    "vibe": "cute",
+    "vibeExtra": "",
+    "sassy": false,
+    "focus": false,
+    "adhd": false,
+    "noCoauthor": false,
+    "signoff": "",
+    "theme": true,
+    "statusline": true,
+    "commands": true
+}
