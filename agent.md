@@ -54,8 +54,13 @@ Commit the regenerated `themes/*.json` alongside the source change.
   The weary/asleep/pleased faces are derived by swapping eyes, so faces built
   from `•` get variants for free; non-`•` eyes (e.g. bnuuy's `×`) override
   them via the `faces` field.
-- **Pacing width.** Statusline pacing padding must always sum to `PACE_MAX`
-  so the total rendered width is constant.
+- **Pacing width.** The footer buddy drifts right toward the directory name
+  (`PACE` in `index.ts`), but leading + trailing padding must always sum to
+  `PACE_MAX` so the total rendered width is constant — nothing after the
+  buddy may ever shift sideways. The padding must be braille blank
+  (`\u2800`, category So): pi's footer collapses runs of ASCII spaces and
+  trims whitespace from both ends of status lines, so regular spaces *and*
+  non-breaking spaces get eaten on some frames and shove the text.
 - **System-prompt caching.** The persona is injected as a dedicated
   `before_agent_start` section (`sections["cutie-pi"]`), never folded into
   other prompt text — pi diffs sections to preserve cache hits. Keep the

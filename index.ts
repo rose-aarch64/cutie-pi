@@ -21,8 +21,8 @@ const EXT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const STATUS_KEY = "cutie-pi";
 const NAP_AFTER_MS = 10 * 60 * 1000; // nap face after 10 idle minutes, like the original statusline
 const PETTED_MS = 60 * 1000; // pleased face lasts a minute after /pet
-const FRAME_MS = 300; // buddy animation tick — a gentle step, not 60fps
-const VERB_MS = 1500; // critter verb cycle while working
+const FRAME_MS = 900; // buddy blink tick — gentle, not twitchy
+const VERB_MS = 4000; // critter verb cycle while working
 
 export interface CutieConfig {
 	critter?: string;
@@ -53,9 +53,17 @@ function loadConfig(): CutieConfig {
 
 /** Twinkle shimmer (constellation-coded), like the original statusline. */
 const TWINKLE = ["⋆", "✧", "✦", "✧"];
-/** The buddy paces: drifts right, pauses to blink at the far end, drifts back. */
+/** Slow drift: the buddy leans right toward the directory name — blinking at
+ *  the far end, like a little kiss — then leans back. Lead + trail padding
+ *  always sums to PACE_MAX, so the total width is constant and nothing after
+ *  the buddy ever moves. The padding uses braille blank (U+2800): pi's footer
+ *  collapses ASCII space runs and trims whitespace from the ends of status
+ *  lines, which would eat regular or non-breaking spaces on some frames and
+ *  shove the text sideways. U+2800 is category So (not whitespace), renders
+ *  as one blank cell, and survives both. */
 const PACE = [0, 1, 2, 1];
 const PACE_MAX = 2;
+const PACE_PAD = "\u2800";
 
 interface Mood {
 	word: string;
@@ -123,10 +131,8 @@ export default function (pi: ExtensionAPI) {
 			face = critter.weary;
 		}
 
-		// Pacing: leading + trailing padding always sums to PACE_MAX so the
-		// total width never changes and nothing downstream jitters.
-		const lead = " ".repeat(PACE[f]);
-		const trail = " ".repeat(PACE_MAX - PACE[f]);
+		const lead = PACE_PAD.repeat(PACE[f]);
+		const trail = PACE_PAD.repeat(PACE_MAX - PACE[f]);
 		const buddy = t.fg("accent", `${lead}${face}${trail}`);
 
 		const dir = path.basename(ctx.cwd) || "~";

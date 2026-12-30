@@ -1,7 +1,5 @@
 # cutie-pi
 
-![demo](docs/demo.gif)
-
 A warm, critter-flavored persona for [pi](https://pi.dev) — a fork/port of
 [cute-claude](https://github.com/maja-sh/cute-claude), the Claude Code persona
 installer, reborn as a pi extension.

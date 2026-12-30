@@ -108,7 +108,7 @@ check("/cutie notifies", notifications.some((n) => n.includes("critter")));
 
 // status reflects mood pickup
 const before = statusLines.length;
-await new Promise((r) => setTimeout(r, 700)); // let a few frame ticks pass
+await new Promise((r) => setTimeout(r, 1200)); // let a few frame ticks pass (FRAME_MS is 900)
 const latest = statusLines[statusLines.length - 1];
 check("mood shows in status", latest?.includes("cozy"), `got: ${latest}`);
 check("context shows in status", latest?.includes("42%"), `got: ${latest}`);
